@@ -1,0 +1,93 @@
+{
+  "mod_elements": [],
+  "variable_elements": [],
+  "sound_elements": [],
+  "tag_elements": {},
+  "tab_element_order": {},
+  "language_map": {
+    "en_us": {
+      "block.the_artifacts.green_crystal": "Green Artifact Crystal",
+      "block.the_artifacts.pink_crystal": "Pink Artifact Crystal",
+      "artifact.the_artifacts.none": "No Artifact",
+      "artifact.the_artifacts.green": "Green Artifact",
+      "artifact.the_artifacts.pink": "Pink Artifact",
+      "itemGroup.the_artifacts": "The Artifacts",
+      "key.category.the_artifacts.main": "The Artifacts",
+      "key.the_artifacts.ability": "Artifact Power",
+      "key.the_artifacts.punch": "Charged Punch (hold)",
+      "message.the_artifacts.embedded.green": "The green crystal drives itself into your chest! Electricity surges through you.",
+      "message.the_artifacts.embedded.pink": "The pink crystal drives itself into your chest! Warmth floods your body.",
+      "message.the_artifacts.hint.green": "[V] Stop time  \u00b7  hold [G] with an empty hand: charged critical punch  \u00b7  touching creatures shocks them",
+      "message.the_artifacts.hint.pink": "[V] For 5 seconds, every creature you punch joins your side  \u00b7  you regenerate rapidly",
+      "message.the_artifacts.cooldown": "The artifact is recharging... %ss",
+      "message.the_artifacts.time_stop": "Time has stopped!",
+      "message.the_artifacts.time_already_stopped": "Time is already stopped.",
+      "message.the_artifacts.critical": "CRITICAL! %s damage",
+      "message.the_artifacts.charm_resisted": "%s resists your influence!",
+      "message.the_artifacts.charmed": "%s is on your side now.",
+      "hud.the_artifacts.ready": "Ready [%s]",
+      "hud.the_artifacts.cooldown": "%ss",
+      "hud.the_artifacts.time_stopped": "TIME STOPPED  %ss",
+      "commands.the_artifacts.set": "Set %2$s for %1$s player(s)",
+      "message.the_artifacts.charm_window": "Your fists glow pink... punch creatures to win them over! (%ss)",
+      "hud.the_artifacts.charm_window": "Charm: %ss",
+      "message.the_artifacts.totem": "The crystal shatters, saving you from death! Its power is gone."
+    },
+    "tr_tr": {
+      "block.the_artifacts.green_crystal": "Ye\u015fil Artefakt Kristali",
+      "block.the_artifacts.pink_crystal": "Pembe Artefakt Kristali",
+      "artifact.the_artifacts.none": "Artefakt Yok",
+      "artifact.the_artifacts.green": "Ye\u015fil Artefakt",
+      "artifact.the_artifacts.pink": "Pembe Artefakt",
+      "itemGroup.the_artifacts": "The Artifacts",
+      "key.category.the_artifacts.main": "The Artifacts",
+      "key.the_artifacts.ability": "Artefakt G\u00fcc\u00fc",
+      "key.the_artifacts.punch": "\u015earjl\u0131 Yumruk (bas\u0131l\u0131 tut)",
+      "message.the_artifacts.embedded.green": "Ye\u015fil kristal g\u00f6\u011fs\u00fcne sapland\u0131! \u0130\u00e7inden elektrik ak\u0131yor.",
+      "message.the_artifacts.embedded.pink": "Pembe kristal g\u00f6\u011fs\u00fcne sapland\u0131! V\u00fccudunu bir s\u0131cakl\u0131k sar\u0131yor.",
+      "message.the_artifacts.hint.green": "[V] Zaman\u0131 durdur  \u00b7  bo\u015f elle [G] bas\u0131l\u0131 tut: \u015farjl\u0131 kritik yumruk  \u00b7  dokundu\u011fun canl\u0131lar \u00e7arp\u0131l\u0131r",
+      "message.the_artifacts.hint.pink": "[V] 5 saniye boyunca yumruklad\u0131\u011f\u0131n her canl\u0131 taraf\u0131na ge\u00e7er  \u00b7  h\u0131zla iyile\u015firsin",
+      "message.the_artifacts.cooldown": "Artefakt \u015farj oluyor... %ss",
+      "message.the_artifacts.time_stop": "Zaman durdu!",
+      "message.the_artifacts.time_already_stopped": "Zaman zaten durmu\u015f.",
+      "message.the_artifacts.critical": "KR\u0130T\u0130K! %s hasar",
+      "message.the_artifacts.charm_resisted": "%s etkine direniyor!",
+      "message.the_artifacts.charmed": "%s art\u0131k senin saf\u0131nda.",
+      "hud.the_artifacts.ready": "Haz\u0131r [%s]",
+      "hud.the_artifacts.cooldown": "%ss",
+      "hud.the_artifacts.time_stopped": "ZAMAN DURDU  %ss",
+      "commands.the_artifacts.set": "%1$s oyuncuya %2$s verildi",
+      "message.the_artifacts.charm_window": "Yumruklar\u0131n pembe parl\u0131yor... canl\u0131lara vurup taraf\u0131na \u00e7ek! (%ss)",
+      "hud.the_artifacts.charm_window": "Tarafa \u00e7ekme: %ss",
+      "message.the_artifacts.totem": "Kristal par\u00e7aland\u0131 ve seni \u00f6l\u00fcmden kurtard\u0131! G\u00fcc\u00fc art\u0131k yok."
+    }
+  },
+  "metadata": {
+    "files": [
+      "src/main/resources/META-INF/neoforge.mods.toml",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/theartifacts/TheArtifactsMod.java"
+    ]
+  },
+  "foldersRoot": {
+    "name": "~",
+    "children": []
+  },
+  "workspaceSettings": {
+    "modid": "the_artifacts",
+    "modName": "The Artifacts",
+    "version": "1.0.0",
+    "author": "Ardinyo",
+    "license": "MIT License",
+    "serverSideOnly": false,
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "mcreatorDependencies": [],
+    "currentGenerator": "neoforge-26.1.2",
+    "credits": "Mod made by Ardinyo",
+    "modElementsPackage": "net.mcreator.theartifacts",
+    "websiteURL": " "
+  },
+  "mcreatorVersion": 202600233518
+}

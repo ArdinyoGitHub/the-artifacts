@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": ["the_artifacts:green_crystal", "the_artifacts:pink_crystal"],
+  "step": "underground_decoration"
+}
