@@ -1,0 +1,20 @@
+# Build output / caches
+build/
+.gradle/
+run/
+runs/
+out/
+bin/
+*.class
+*.log
+# IDE / MCreator local files
+.idea/
+.vscode/
+.eclipse/
+.settings/
+.mcreator/
+.classpath
+.project
+.directory
+*.bak_mcreator_credit
+*.bak
