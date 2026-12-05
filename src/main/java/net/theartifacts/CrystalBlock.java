@@ -1,7 +1,5 @@
 package net.theartifacts;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -36,10 +34,6 @@ import java.util.Map;
  * Getting close to it makes it embed itself into the player (see {@link CrystalEmbedding}).
  */
 public class CrystalBlock extends Block implements SimpleWaterloggedBlock {
-	public static final MapCodec<CrystalBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-			ArtifactType.CODEC.fieldOf("artifact").forGetter(b -> b.artifact),
-			propertiesCodec()
-	).apply(i, CrystalBlock::new));
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateAll(Block.boxZ(10.0, 3.0, 16.0));
@@ -54,11 +48,6 @@ public class CrystalBlock extends Block implements SimpleWaterloggedBlock {
 
 	public ArtifactType getArtifact() {
 		return artifact;
-	}
-
-	@Override
-	protected MapCodec<CrystalBlock> codec() {
-		return CODEC;
 	}
 
 	@Override

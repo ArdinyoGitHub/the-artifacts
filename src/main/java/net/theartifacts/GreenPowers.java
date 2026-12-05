@@ -7,7 +7,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -83,6 +85,7 @@ public final class GreenPowers {
 		if (now < nextPunch.getOrDefault(player.getUUID(), 0))
 			return;
 		nextPunch.put(player.getUUID(), now + PUNCH_COOLDOWN);
+		player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
 
 		float charge = Mth.clamp(chargeTicks, 0, MAX_CHARGE) / (float) MAX_CHARGE;
 		double range = player.entityInteractionRange() + 0.5;
@@ -98,9 +101,10 @@ public final class GreenPowers {
 		float damage = 2.0F + 10.0F * charge;
 		if (crit)
 			damage *= 2.0F;
-		target.hurtServer(level, level.damageSources().playerAttack(player), damage);
+		DamageSource source = level.damageSources().playerAttack(player);
+		target.hurtServer(level, source, damage);
 		float yaw = player.getYRot() * Mth.DEG_TO_RAD;
-		target.knockback(0.4 + 1.6 * charge + (crit ? 0.8 : 0.0), Mth.sin(yaw), -Mth.cos(yaw));
+		target.knockback(0.4 + 1.6 * charge + (crit ? 0.8 : 0.0), Mth.sin(yaw), -Mth.cos(yaw), source, damage);
 		player.causeFoodExhaustion(0.3F + charge);
 
 		Vec3 c = target.getBoundingBox().getCenter();

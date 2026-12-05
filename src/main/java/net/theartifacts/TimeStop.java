@@ -133,7 +133,7 @@ public final class TimeStop {
 	public static void onDamaged(LivingDamageEvent.Post event) {
 		LivingEntity entity = event.getEntity();
 		if (isActive() && !isUser(entity) && !entity.level().isClientSide())
-			entity.invulnerableTime = 0;
+			entity.setInvulnerableTime(0);
 	}
 
 	/** Players take no fall damage while time is stopped. */

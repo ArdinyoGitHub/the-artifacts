@@ -89,8 +89,8 @@ public final class ModContent {
 				.sound(SoundType.AMETHYST_CLUSTER)
 				.strength(3.0F, 1200.0F)
 				.lightLevel(state -> 12)
-				.emissiveRendering((state, level, pos) -> true)
-				.pushReaction(PushReaction.BLOCK));
+				.emissiveRendering(state -> true)
+				.pushReaction(PushReaction.IMMOVEABLE));
 	}
 
 	private static Item blockItem(String name, CrystalBlock block) {

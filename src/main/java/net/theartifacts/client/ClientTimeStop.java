@@ -17,6 +17,8 @@ import net.theartifacts.ModContent;
 import net.theartifacts.network.ArtifactNetwork.TimeStopPayload;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
+
 /** Client view of a time stop: screen effect, and holding the local player still when they are not the one who stopped time. */
 @EventBusSubscriber(modid = ModContent.MODID, value = Dist.CLIENT)
 public final class ClientTimeStop {
@@ -62,8 +64,8 @@ public final class ClientTimeStop {
 		ticksLeft = 0;
 		heldAt = null;
 		Minecraft mc = Minecraft.getInstance();
-		if (applied != null && applied.equals(mc.gameRenderer.currentPostEffect()))
-			mc.gameRenderer.clearPostEffect();
+		if (applied != null && mc.player != null)
+			mc.player.getActivePostEffects().remove(applied);
 		applied = null;
 	}
 
@@ -78,10 +80,12 @@ public final class ClientTimeStop {
 			return;
 		}
 		Identifier wanted = elapsed <= FLASH_TICKS ? INVERT : GRAY;
-		if (!wanted.equals(mc.gameRenderer.currentPostEffect())) {
-			mc.gameRenderer.setPostEffect(wanted);
-			applied = wanted;
-		}
+		List<Identifier> effects = mc.player.getActivePostEffects();
+		if (applied != null && !applied.equals(wanted))
+			effects.remove(applied);
+		if (!effects.contains(wanted))
+			effects.add(wanted);
+		applied = wanted;
 		if (heldAt != null) {
 			LocalPlayer player = mc.player;
 			player.setPos(heldAt);

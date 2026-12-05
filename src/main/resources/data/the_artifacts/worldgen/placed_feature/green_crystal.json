@@ -15,14 +15,14 @@
       "allowed_search_condition": {"type": "minecraft:matching_block_tag", "tag": "minecraft:air"},
       "target_condition": {"type": "minecraft:solid"}
     },
-    {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1},
+    {"type": "minecraft:offset", "x": 0, "y": 1, "z": 0},
     {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:all_of",
         "predicates": [
           {"type": "minecraft:matching_block_tag", "tag": "minecraft:air"},
-          {"type": "minecraft:would_survive", "state": {"Name": "the_artifacts:green_crystal", "Properties": {"facing": "up", "waterlogged": "false"}}}
+          {"type": "minecraft:would_survive", "state": {"id": "the_artifacts:green_crystal", "properties": {"facing": "up", "waterlogged": "false"}}}
         ]
       }
     },

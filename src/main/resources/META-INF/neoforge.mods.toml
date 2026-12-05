@@ -6,6 +6,7 @@ license="MIT License"
 modId="the_artifacts"
 version="1.0.0"
 displayName="The Artifacts"
+displayURL="https://mcreator.net"
 credits="Mod made by Ardinyo"
 authors="Ardinyo"
 
@@ -19,14 +20,14 @@ authors="Ardinyo"
 [[dependencies.the_artifacts]]
     modId="neoforge"
     type="required"
-    versionRange="[26.1.2.95,)"
+    versionRange="[26.3.0.99,)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.the_artifacts]]
     modId="minecraft"
     type="required"
-    versionRange="[26.1.2]"
+    versionRange="[26.3]"
     ordering="AFTER"
     side="BOTH"
 

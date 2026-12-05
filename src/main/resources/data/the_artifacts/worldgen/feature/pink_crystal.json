@@ -1,0 +1,4 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {"id": "the_artifacts:pink_crystal", "properties": {"facing": "up", "waterlogged": "false"}}
+}

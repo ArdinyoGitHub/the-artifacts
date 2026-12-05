@@ -11,6 +11,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,14 +26,13 @@ import net.theartifacts.GreenPowers;
 import net.theartifacts.ModContent;
 import net.theartifacts.network.ArtifactNetwork.AbilityPayload;
 import net.theartifacts.network.ArtifactNetwork.PunchPayload;
-import org.lwjgl.glfw.GLFW;
 
 /** Key bindings, the charged punch and the artifact HUD. */
 @EventBusSubscriber(modid = ModContent.MODID, value = Dist.CLIENT)
 public final class ClientArtifacts {
 	private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(ModContent.id("main"));
-	public static final KeyMapping ABILITY = new KeyMapping("key.the_artifacts.ability", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY);
-	public static final KeyMapping PUNCH = new KeyMapping("key.the_artifacts.punch", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, CATEGORY);
+	public static final KeyMapping ABILITY = new KeyMapping("key.the_artifacts.ability", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, CATEGORY);
+	public static final KeyMapping PUNCH = new KeyMapping("key.the_artifacts.punch", InputConstants.Type.KEYBOARD, InputConstants.KEY_G, CATEGORY);
 
 	private static int charge;
 
@@ -65,7 +65,7 @@ public final class ClientArtifacts {
 				ClientPacketDistributor.sendToServer(AbilityPayload.INSTANCE);
 		}
 
-		boolean canCharge = type == ArtifactType.GREEN && !ClientTimeStop.isHeld() && player.getMainHandItem().isEmpty() && mc.screen == null;
+		boolean canCharge = type == ArtifactType.GREEN && !ClientTimeStop.isHeld() && player.getMainHandItem().isEmpty() && mc.gui.screen() == null;
 		if (canCharge && PUNCH.isDown()) {
 			if (charge < GreenPowers.MAX_CHARGE)
 				charge++;
@@ -78,7 +78,7 @@ public final class ClientArtifacts {
 		} else if (charge > 0) {
 			if (canCharge) {
 				ClientPacketDistributor.sendToServer(new PunchPayload(charge));
-				player.swing(InteractionHand.MAIN_HAND);
+				player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
 			}
 			charge = 0;
 		}
@@ -87,7 +87,7 @@ public final class ClientArtifacts {
 	private static void renderHud(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
-		if (player == null || mc.options.hideGui)
+		if (player == null || mc.gui.hud.isHidden())
 			return;
 		Font font = mc.font;
 
