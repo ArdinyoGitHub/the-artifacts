@@ -3,7 +3,7 @@
 
 > Find a glowing cave crystal and gain its power: stop time, or win any creature to your side.
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.1.2-62b47a) ![NeoForge](https://img.shields.io/badge/loader-NeoForge-e68c37) ![Release](https://img.shields.io/github/v/release/ArdinyoGitHub/the-artifacts)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62b47a) ![neoforge](https://img.shields.io/badge/loader-neoforge-e68c37) ![Release](https://img.shields.io/github/v/release/ArdinyoGitHub/the-artifacts)
 
 Deep in the caves grow two glowing crystals. Walk close to one and it drives itself into your chest,
 giving you its power for good. Each player can hold only **one** artifact, so choose wisely.
